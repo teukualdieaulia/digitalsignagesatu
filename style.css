@@ -392,38 +392,50 @@
   box-shadow: 0 10px 28px rgba(18, 58, 84, 0.06);
 }
 
+.element-dashboard .jadwal-salat-dan .section-head-row {
+  gap: 10px;
+}
+
 .element-dashboard .judul-informasi {
   margin: 0;
   width: auto;
   height: auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: "Inter-Bold", "Inter", Helvetica, sans-serif;
   font-weight: 700;
   color: #142f44;
-  font-size: 21px;
-  letter-spacing: 0.2px;
-  line-height: 28px;
+  font-size: 17px;
+  letter-spacing: 0.15px;
+  line-height: 22px;
   white-space: nowrap;
+}
+
+.element-dashboard .judul-informasi::before {
+  width: 4px;
+  height: 17px;
 }
 
 .element-dashboard .info-tabs {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px;
+  gap: 2px;
+  padding: 2px;
+  margin-right: 6px;
   background-color: #e6eff4;
   border-radius: 99px;
   flex-shrink: 0;
 }
 
 .element-dashboard .info-tab {
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 99px;
   font-family: "Inter-SemiBold", "Inter", Helvetica, sans-serif;
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 11px;
+  line-height: 15px;
   color: #52616b;
   cursor: pointer;
   transition: background-color 250ms ease, color 250ms ease;
