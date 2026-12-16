@@ -2,11 +2,15 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
+import base64
 import json
+import os
 import re
+import threading
 import time
 import urllib.parse
 import urllib.request
+import uuid
 
 COMMODITIES = [
     {"id": "brent", "name": "Minyak Brent", "symbol": "BZ=F", "icon": "uk", "decimals": 2, "defaultMonth": "Feb 27", "defaultPrice": 90.66},
@@ -307,4 +311,258 @@ def write_json_response(handler, payload, status=200, include_cors=False):
     handler.send_header("Content-Length", str(len(body)))
     handler.end_headers()
     handler.wfile.write(body)
+
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+NEWS_DATA_FILE = os.path.join(BASE_DIR, "news_data.json")
+NEWS_UPLOAD_DIR = os.path.join(BASE_DIR, "gambar_berita", "uploads")
+MAX_NEWS_IMAGE_BYTES = 10 * 1024 * 1024
+_NEWS_LOCK = threading.Lock()
+
+_ALLOWED_IMAGE_EXTS = {
+    "image/jpeg": ".jpg",
+    "image/jpg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+    "image/gif": ".gif",
+}
+
+DEFAULT_NEWS_ITEMS = [
+    {
+        "id": "default-1",
+        "category": "BERITA BPMA",
+        "description": "BPMA\u2013Aceh Energy Salurkan Bantuan Pangan Protein kepada 426 Anak dan Ibu Hamil di Bireuen",
+        "image": "gambar_berita/berita_1.jpeg",
+    },
+    {
+        "id": "default-2",
+        "category": "BERITA BPMA",
+        "description": "Ketika Sumur Rakyat Mendapat Kepastian",
+        "image": "gambar_berita/berita_2.jpeg",
+    },
+    {
+        "id": "default-3",
+        "category": "BERITA BPMA",
+        "description": "BPMA Perkuat Kemitraan Media, Nezar Patria Dorong Transformasi Bisnis Pers di Era AI",
+        "image": "gambar_berita/berita_3.jpeg",
+    },
+    {
+        "id": "default-4",
+        "category": "BERITA BPMA",
+        "description": "Kepala BPMA Paparkan Potensi dan Peluang Migas Aceh dalam Economic, Energy and Sustainability Forum 2026",
+        "image": "gambar_berita/berita_4.jpeg",
+    },
+    {
+        "id": "default-5",
+        "category": "BERITA BPMA",
+        "description": "Buka Peluang Investasi Migas Jangka Panjang, Kepala BPMA Bertemu Dubes RI untuk UEA di Abudhabi",
+        "image": "gambar_berita/berita_5.jpeg",
+    },
+    {
+        "id": "default-6",
+        "category": "BERITA BPMA",
+        "description": "BPMA Pacu Pengembangan Potensi Gas Aceh Blok Singkil dan Meulaboh.",
+        "image": "gambar_berita/berita_6.jpeg",
+    },
+    {
+        "id": "default-7",
+        "category": "BERITA BPMA",
+        "description": "Field Visit ke PGE, Mawardi Nur Dorong Peningkatan Produksi dan Manfaat Migas bagi Masyarakat Aceh",
+        "image": "gambar_berita/berita_7.jpeg",
+    },
+    {
+        "id": "default-8",
+        "category": "BERITA BPMA",
+        "description": "Dua Bulan Kepemimpinan, BPMA Cetak Milestone Pertama Percepatan Sumur Minyak Masyarakat Dua Koperasi dan Satu BUMD",
+        "image": "gambar_berita/berita_8.jpeg",
+    },
+    {
+        "id": "default-9",
+        "category": "BERITA BPMA",
+        "description": "Menjaga Ketahanan Energi dan Mendorong Manfaat Migas bagi Aceh",
+        "image": "gambar_berita/berita_9.jpeg",
+    },
+    {
+        "id": "default-10",
+        "category": "BERITA BPMA",
+        "description": "Lifting Kedua WK B 2026 Kembali Terlaksana, 86 Ribu Barel Kondensat PGE Disalurkan",
+        "image": "gambar_berita/berita_10.jpeg",
+    },
+]
+
+
+def _now_wib_str():
+    """Return current WIB timestamp string for news metadata."""
+    wib = timezone(timedelta(hours=7))
+    return datetime.now(wib).strftime("%Y-%m-%d %H:%M WIB")
+
+
+def _load_news_items():
+    """Load news items from news_data.json, initializing defaults if missing."""
+    if not os.path.exists(NEWS_DATA_FILE):
+        items = [{**item, "updatedAt": _now_wib_str()} for item in DEFAULT_NEWS_ITEMS]
+        _save_news_items(items)
+        return items
+    with open(NEWS_DATA_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if isinstance(data, dict) and isinstance(data.get("items"), list):
+        return data["items"]
+    if isinstance(data, list):
+        return data
+    return [{**item, "updatedAt": _now_wib_str()} for item in DEFAULT_NEWS_ITEMS]
+
+
+def _save_news_items(items):
+    """Persist news items atomically to news_data.json."""
+    tmp_path = NEWS_DATA_FILE + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump({"items": items, "updatedAt": _now_wib_str()}, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, NEWS_DATA_FILE)
+
+
+def _delete_uploaded_file(rel_path):
+    """Delete an uploaded image file if it lives inside gambar_berita/uploads/."""
+    if not rel_path or not isinstance(rel_path, str):
+        return
+    normalized = rel_path.replace("\\", "/").lstrip("/")
+    if not normalized.startswith("gambar_berita/uploads/"):
+        return
+    abs_path = os.path.abspath(os.path.join(BASE_DIR, normalized))
+    uploads_abs = os.path.abspath(NEWS_UPLOAD_DIR)
+    if abs_path.startswith(uploads_abs + os.sep) and os.path.isfile(abs_path):
+        try:
+            os.remove(abs_path)
+        except OSError:
+            pass
+
+
+def _save_uploaded_image(image_data, filename=""):
+    """Decode base64/data-URL image and save it under gambar_berita/uploads/."""
+    if not image_data or not isinstance(image_data, str):
+        raise ValueError("Foto berita wajib diunggah.")
+
+    ext = None
+    b64_payload = image_data.strip()
+    if b64_payload.startswith("data:"):
+        header, _, b64_payload = b64_payload.partition(",")
+        mime = header[5:].split(";")[0].strip().lower()
+        ext = _ALLOWED_IMAGE_EXTS.get(mime)
+        if not ext:
+            raise ValueError("Format foto tidak didukung. Gunakan JPG, PNG, WEBP, atau GIF.")
+
+    if not ext and filename:
+        _, raw_ext = os.path.splitext(filename.lower())
+        if raw_ext in (".jpg", ".jpeg", ".png", ".webp", ".gif"):
+            ext = ".jpg" if raw_ext == ".jpeg" else raw_ext
+    if not ext:
+        ext = ".jpg"
+
+    try:
+        raw_bytes = base64.b64decode(b64_payload, validate=True)
+    except Exception as exc:
+        raise ValueError("Data foto tidak valid.") from exc
+
+    if not raw_bytes:
+        raise ValueError("File foto kosong.")
+    if len(raw_bytes) > MAX_NEWS_IMAGE_BYTES:
+        raise ValueError("Ukuran foto melebihi batas 10 MB.")
+
+    os.makedirs(NEWS_UPLOAD_DIR, exist_ok=True)
+    out_name = f"berita_{uuid.uuid4().hex[:12]}{ext}"
+    out_path = os.path.join(NEWS_UPLOAD_DIR, out_name)
+    with open(out_path, "wb") as f:
+        f.write(raw_bytes)
+    return f"gambar_berita/uploads/{out_name}"
+
+
+def get_news_payload():
+    """Return all stored news items and metadata."""
+    with _NEWS_LOCK:
+        items = _load_news_items()
+    return {
+        "live": True,
+        "count": len(items),
+        "signageLimit": 10,
+        "items": items,
+        "updatedAt": _now_wib_str(),
+    }
+
+
+def create_news_item(body):
+    """Create a new news item at the top of the list."""
+    description = str(body.get("description") or "").strip()
+    category = str(body.get("category") or "BERITA BPMA").strip() or "BERITA BPMA"
+    if not description:
+        raise ValueError("Deskripsi berita wajib diisi.")
+
+    image_path = _save_uploaded_image(body.get("imageData"), body.get("filename", ""))
+    new_item = {
+        "id": f"news-{uuid.uuid4().hex[:10]}",
+        "category": category.upper(),
+        "description": description,
+        "image": image_path,
+        "updatedAt": _now_wib_str(),
+    }
+
+    with _NEWS_LOCK:
+        items = _load_news_items()
+        items.insert(0, new_item)
+        _save_news_items(items)
+    return new_item
+
+
+def update_news_item(item_id, body):
+    """Update description, category, or photo of an existing news item."""
+    with _NEWS_LOCK:
+        items = _load_news_items()
+        target = next((it for it in items if it.get("id") == item_id), None)
+        if not target:
+            return None
+
+        if "description" in body:
+            desc = str(body.get("description") or "").strip()
+            if not desc:
+                raise ValueError("Deskripsi berita tidak boleh kosong.")
+            target["description"] = desc
+
+        if "category" in body:
+            cat = str(body.get("category") or "").strip()
+            target["category"] = (cat or "BERITA BPMA").upper()
+
+        if body.get("imageData"):
+            new_image = _save_uploaded_image(body.get("imageData"), body.get("filename", ""))
+            old_image = target.get("image")
+            target["image"] = new_image
+            _delete_uploaded_file(old_image)
+
+        target["updatedAt"] = _now_wib_str()
+        _save_news_items(items)
+        return target
+
+
+def delete_news_item(item_id):
+    """Delete a news item by ID and remove its uploaded image if applicable."""
+    with _NEWS_LOCK:
+        items = _load_news_items()
+        idx = next((i for i, it in enumerate(items) if it.get("id") == item_id), None)
+        if idx is None:
+            return False
+        removed = items.pop(idx)
+        _save_news_items(items)
+    _delete_uploaded_file(removed.get("image"))
+    return True
+
+
+def reorder_news_items(ordered_ids):
+    """Reorder news items according to a list of item IDs."""
+    if not isinstance(ordered_ids, list):
+        raise ValueError("Daftar urutan tidak valid.")
+    with _NEWS_LOCK:
+        items = _load_news_items()
+        by_id = {it.get("id"): it for it in items}
+        reordered = [by_id[iid] for iid in ordered_ids if iid in by_id]
+        seen = {it.get("id") for it in reordered}
+        reordered.extend(it for it in items if it.get("id") not in seen)
+        _save_news_items(reordered)
+        return reordered
 

@@ -1078,6 +1078,72 @@
   }
   fetchCommodities();
   setInterval(fetchCommodities, 20000);
+
+  // Sync news cards with uploaded news from /api/news
+  function applyNewsItems(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    var cards = document.querySelectorAll(".sepuluh-kartu-berita > article.div");
+    if (!cards.length) return;
+    var topTen = items.slice(0, 10);
+    var total = topTen.length;
+    var baseUrl = window.location.protocol === "file:" ? "http://localhost:8000/" : "";
+
+    cards.forEach(function (card, idx) {
+      var slotIdx = idx % total;
+      var item = topTen[slotIdx];
+      if (!item) return;
+
+      var photoEl = card.querySelector('[role="img"]') || card.firstElementChild;
+      if (photoEl && item.image) {
+        var imgSrc = item.image.indexOf("http") === 0 ? item.image : (baseUrl + item.image.replace(/^\/+/, ""));
+        photoEl.style.backgroundImage = 'url("' + imgSrc.replace(/"/g, '\\"') + '")';
+        photoEl.style.backgroundSize = "cover";
+        photoEl.style.backgroundPosition = "center";
+      }
+
+      var catEl = card.querySelector(".kategori-berita");
+      if (catEl) catEl.textContent = item.category || "BERITA BPMA";
+
+      var titleEl = card.querySelector(".judul-berita");
+      if (titleEl) titleEl.textContent = item.description || "";
+
+      var numEl = card.querySelector(".nomor-berita");
+      if (numEl) {
+        var numStr = (slotIdx + 1 < 10 ? "0" : "") + (slotIdx + 1);
+        var totStr = (total < 10 ? "0" : "") + total;
+        numEl.textContent = numStr + " / " + totStr;
+      }
+
+      var progEl = card.querySelector(".progress-berita span");
+      if (progEl) {
+        progEl.style.width = Math.round(((slotIdx + 1) / total) * 100) + "%";
+      }
+    });
+  }
+
+  function fetchNews() {
+    var apiUrl = window.location.protocol === "file:"
+      ? "http://localhost:8000/api/news"
+      : "/api/news";
+
+    fetch(apiUrl, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (payload) {
+        if (!payload || !Array.isArray(payload.items) || !payload.items.length) return;
+        try { localStorage.setItem("bpma_news_cache_v1", JSON.stringify(payload.items)); } catch (e) {}
+        applyNewsItems(payload.items);
+      })
+      .catch(function () {});
+  }
+
+  try {
+    var cachedNews = JSON.parse(localStorage.getItem("bpma_news_cache_v1") || "null");
+    if (Array.isArray(cachedNews) && cachedNews.length) {
+      applyNewsItems(cachedNews);
+    }
+  } catch (e) {}
+  fetchNews();
+  setInterval(fetchNews, 30000);
 })();
 </script>
 </body>

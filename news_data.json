@@ -1,0 +1,75 @@
+{
+  "items": [
+    {
+      "id": "default-1",
+      "category": "BERITA BPMA",
+      "description": "BPMA–Aceh Energy Salurkan Bantuan Pangan Protein kepada 426 Anak dan Ibu Hamil di Bireuen",
+      "image": "gambar_berita/berita_1.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-2",
+      "category": "BERITA BPMA",
+      "description": "Ketika Sumur Rakyat Mendapat Kepastian",
+      "image": "gambar_berita/berita_2.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-3",
+      "category": "BERITA BPMA",
+      "description": "BPMA Perkuat Kemitraan Media, Nezar Patria Dorong Transformasi Bisnis Pers di Era AI",
+      "image": "gambar_berita/berita_3.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-4",
+      "category": "BERITA BPMA",
+      "description": "Kepala BPMA Paparkan Potensi dan Peluang Migas Aceh dalam Economic, Energy and Sustainability Forum 2026",
+      "image": "gambar_berita/berita_4.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-5",
+      "category": "BERITA BPMA",
+      "description": "Buka Peluang Investasi Migas Jangka Panjang, Kepala BPMA Bertemu Dubes RI untuk UEA di Abudhabi",
+      "image": "gambar_berita/berita_5.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-6",
+      "category": "BERITA BPMA",
+      "description": "BPMA Pacu Pengembangan Potensi Gas Aceh Blok Singkil dan Meulaboh.",
+      "image": "gambar_berita/berita_6.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-7",
+      "category": "BERITA BPMA",
+      "description": "Field Visit ke PGE, Mawardi Nur Dorong Peningkatan Produksi dan Manfaat Migas bagi Masyarakat Aceh",
+      "image": "gambar_berita/berita_7.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-8",
+      "category": "BERITA BPMA",
+      "description": "Dua Bulan Kepemimpinan, BPMA Cetak Milestone Pertama Percepatan Sumur Minyak Masyarakat Dua Koperasi dan Satu BUMD",
+      "image": "gambar_berita/berita_8.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-9",
+      "category": "BERITA BPMA",
+      "description": "Menjaga Ketahanan Energi dan Mendorong Manfaat Migas bagi Aceh",
+      "image": "gambar_berita/berita_9.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    },
+    {
+      "id": "default-10",
+      "category": "BERITA BPMA",
+      "description": "Lifting Kedua WK B 2026 Kembali Terlaksana, 86 Ribu Barel Kondensat PGE Disalurkan",
+      "image": "gambar_berita/berita_10.jpeg",
+      "updatedAt": "2026-12-16 11:38 WIB"
+    }
+  ],
+  "updatedAt": "2026-12-16 11:38 WIB"
+}
