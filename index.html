@@ -1144,6 +1144,64 @@
   } catch (e) {}
   fetchNews();
   setInterval(fetchNews, 30000);
+
+  // Sync bottom running text (RSS ticker) with /api/ticker
+  var lastTickerText = "";
+
+  function applyTickerItems(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    var parts = [];
+    items.forEach(function (it) {
+      var txt = it && typeof it.text === "string" ? it.text.trim() : "";
+      if (txt) parts.push(txt);
+    });
+    if (!parts.length) return;
+
+    var combined = parts.join("\u00a0\u00a0\u2022\u00a0\u00a0");
+    if (combined === lastTickerText) return;
+    var isLiveUpdate = lastTickerText !== "";
+    lastTickerText = combined;
+
+    var tickerParagraphs = document.querySelectorAll(".teks-informasi .p");
+    if (!tickerParagraphs.length) return;
+    tickerParagraphs.forEach(function (p) {
+      p.textContent = combined;
+    });
+
+    if (isLiveUpdate) {
+      var tickerTrack = document.querySelector(".teks-informasi");
+      if (tickerTrack) {
+        tickerTrack.style.animation = "none";
+        void tickerTrack.offsetWidth;
+        tickerTrack.style.animation = "";
+      }
+    }
+    calibrateTicker();
+  }
+
+  function fetchTicker() {
+    var apiUrl = window.location.protocol === "file:"
+      ? "http://localhost:8000/api/ticker"
+      : "/api/ticker";
+
+    fetch(apiUrl, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (payload) {
+        if (!payload || !Array.isArray(payload.items) || !payload.items.length) return;
+        try { localStorage.setItem("bpma_ticker_cache_v1", JSON.stringify(payload.items)); } catch (e) {}
+        applyTickerItems(payload.items);
+      })
+      .catch(function () {});
+  }
+
+  try {
+    var cachedTicker = JSON.parse(localStorage.getItem("bpma_ticker_cache_v1") || "null");
+    if (Array.isArray(cachedTicker) && cachedTicker.length) {
+      applyTickerItems(cachedTicker);
+    }
+  } catch (e) {}
+  fetchTicker();
+  setInterval(fetchTicker, 10000);
 })();
 </script>
 </body>

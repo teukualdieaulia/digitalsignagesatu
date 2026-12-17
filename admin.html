@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dashboard Upload Berita — BPMA Digital Signage</title>
+  <title>Dashboard Admin — BPMA Digital Signage</title>
   <style>
     :root {
       --bg: #eef4f8;
@@ -413,6 +413,122 @@
       display: flex;
       gap: 4px;
     }
+
+    .tabs-bar {
+      max-width: 1280px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 160ms ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy-2);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(20, 47, 68, 0.16);
+    }
+
+    .tab-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(20, 47, 68, 0.08);
+      color: var(--navy);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .tab-panel {
+      display: block;
+    }
+
+    .section-divider {
+      max-width: 1280px;
+      margin: 8px auto 0;
+      padding: 0 20px;
+    }
+
+    .section-divider hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    .ticker-preview-box {
+      margin-bottom: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #0e2e42;
+      background: #123a54;
+      color: #ffffff;
+      display: flex;
+      align-items: stretch;
+      min-height: 46px;
+    }
+
+    .ticker-preview-label {
+      background: #28b14f;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ticker-preview-text {
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #f0f6fa;
+      word-break: break-word;
+    }
+
+    .ticker-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+    }
+
+    @media (max-width: 640px) {
+      .ticker-item {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -420,13 +536,23 @@
     <div class="brand">
       <img src="img/logo-BPMA.png" alt="Logo BPMA" />
       <div>
-        <h1 class="brand-title">Dashboard Upload Berita</h1>
-        <p class="brand-sub">Kelola foto &amp; deskripsi berita untuk tampilan Digital Signage BPMA</p>
+        <h1 class="brand-title">Dashboard Admin Signage</h1>
+        <p class="brand-sub">Kelola berita &amp; teks berjalan (RSS) untuk tampilan Digital Signage BPMA</p>
       </div>
     </div>
     <a class="btn-link" href="/" target="_blank" rel="noopener">Lihat Tampilan Signage</a>
   </header>
 
+  <nav class="tabs-bar" aria-label="Menu Admin">
+    <button type="button" class="tab-btn active" data-tab="news-panel">
+      Berita Signage <span class="tab-count" id="tab-news-count">0</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="ticker-panel">
+      Teks Berjalan (RSS) <span class="tab-count" id="tab-ticker-count">0</span>
+    </button>
+  </nav>
+
+  <div id="news-panel" class="tab-panel active">
   <main class="container">
     <section class="card" aria-labelledby="form-heading">
       <h2 id="form-heading" class="card-title">Tambah Berita Baru</h2>
@@ -473,6 +599,48 @@
       <div class="news-items" id="news-items"></div>
     </section>
   </main>
+  </div>
+
+  <div class="section-divider"><hr /></div>
+
+  <div id="ticker-panel" class="tab-panel">
+  <main class="container">
+    <section class="card" aria-labelledby="ticker-form-heading">
+      <h2 id="ticker-form-heading" class="card-title">Tambah Teks Berjalan</h2>
+      <form id="ticker-form">
+        <div class="field">
+          <label for="ticker-text-input">Isi Teks Berjalan (RSS)</label>
+          <textarea id="ticker-text-input" maxlength="300" placeholder="Tulis kalimat informasi yang akan tampil berjalan di bagian bawah layar signage..."></textarea>
+          <div class="hint-row">
+            <span>Setiap item otomatis dipisahkan dengan tanda (•) di signage.</span>
+            <span id="ticker-char-count">0 / 300</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="ticker-submit-btn">Tambah Teks</button>
+          <button type="button" class="btn btn-secondary" id="ticker-cancel-btn" style="display:none;">Batal</button>
+        </div>
+
+        <div class="status-msg" id="ticker-status-msg" role="status"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="ticker-list-heading">
+      <div class="list-head">
+        <h2 id="ticker-list-heading" class="card-title">Daftar Teks Berjalan</h2>
+        <span class="pill-info" id="ticker-count-pill">Memuat...</span>
+      </div>
+
+      <div class="ticker-preview-box" aria-label="Preview teks berjalan">
+        <div class="ticker-preview-label">INFO TERKINI</div>
+        <div class="ticker-preview-text" id="ticker-preview-text">Memuat preview...</div>
+      </div>
+
+      <div class="news-items" id="ticker-items"></div>
+    </section>
+  </main>
+  </div>
 
   <script>
     (function () {
@@ -491,6 +659,23 @@
       var statusMsg = document.getElementById("status-msg");
       var newsItemsEl = document.getElementById("news-items");
       var countPill = document.getElementById("count-pill");
+      var tabNewsCount = document.getElementById("tab-news-count");
+
+      // Quick-jump navigation
+      var tabButtons = document.querySelectorAll(".tab-btn");
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          var targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (targetId === "ticker-panel" && tickerTextInput) {
+              setTimeout(function () { tickerTextInput.focus(); }, 300);
+            }
+          }
+        });
+      });
 
       var editingId = null;
       var selectedImageData = null;
@@ -644,6 +829,7 @@
       function renderNews(items) {
         currentItems = items || [];
         countPill.textContent = currentItems.length + " berita (10 teratas tampil di signage)";
+        tabNewsCount.textContent = currentItems.length;
         newsItemsEl.innerHTML = "";
 
         if (!currentItems.length) {
@@ -804,6 +990,252 @@
       });
 
       loadNews();
+
+      // --- Teks Berjalan (RSS) Management ---
+      var tickerForm = document.getElementById("ticker-form");
+      var tickerFormHeading = document.getElementById("ticker-form-heading");
+      var tickerTextInput = document.getElementById("ticker-text-input");
+      var tickerCharCount = document.getElementById("ticker-char-count");
+      var tickerSubmitBtn = document.getElementById("ticker-submit-btn");
+      var tickerCancelBtn = document.getElementById("ticker-cancel-btn");
+      var tickerStatusMsg = document.getElementById("ticker-status-msg");
+      var tickerItemsEl = document.getElementById("ticker-items");
+      var tickerCountPill = document.getElementById("ticker-count-pill");
+      var tickerPreviewText = document.getElementById("ticker-preview-text");
+      var tabTickerCount = document.getElementById("tab-ticker-count");
+
+      var editingTickerId = null;
+      var currentTickerItems = [];
+
+      function showTickerStatus(text, isError) {
+        tickerStatusMsg.textContent = text;
+        tickerStatusMsg.className = "status-msg " + (isError ? "err" : "ok");
+      }
+
+      function clearTickerStatus() {
+        tickerStatusMsg.className = "status-msg";
+        tickerStatusMsg.textContent = "";
+      }
+
+      function updateTickerCharCount() {
+        tickerCharCount.textContent = tickerTextInput.value.length + " / 300";
+      }
+
+      tickerTextInput.addEventListener("input", updateTickerCharCount);
+      updateTickerCharCount();
+
+      function resetTickerForm() {
+        editingTickerId = null;
+        tickerTextInput.value = "";
+        updateTickerCharCount();
+        tickerFormHeading.textContent = "Tambah Teks Berjalan";
+        tickerSubmitBtn.textContent = "Tambah Teks";
+        tickerCancelBtn.style.display = "none";
+      }
+
+      tickerCancelBtn.addEventListener("click", function () {
+        resetTickerForm();
+        clearTickerStatus();
+      });
+
+      function startEditTicker(item) {
+        editingTickerId = item.id;
+        tickerTextInput.value = item.text || "";
+        updateTickerCharCount();
+        tickerFormHeading.textContent = "Edit Teks Berjalan";
+        tickerSubmitBtn.textContent = "Simpan Perubahan";
+        tickerCancelBtn.style.display = "inline-block";
+        clearTickerStatus();
+        tickerTextInput.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function moveTickerItem(index, delta) {
+        var targetIdx = index + delta;
+        if (targetIdx < 0 || targetIdx >= currentTickerItems.length) return;
+        var ids = currentTickerItems.map(function (it) { return it.id; });
+        var tmp = ids[index];
+        ids[index] = ids[targetIdx];
+        ids[targetIdx] = tmp;
+
+        fetch("/api/ticker/reorder", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ids: ids })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data.ok) throw new Error(data.error || "Gagal mengubah urutan teks.");
+            loadTicker();
+          })
+          .catch(function (err) {
+            showTickerStatus(err.message, true);
+          });
+      }
+
+      function deleteTickerItem(item) {
+        if (!window.confirm("Hapus teks berjalan ini?\n\n" + item.text)) return;
+        fetch("/api/ticker/" + encodeURIComponent(item.id), { method: "DELETE" })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            if (!res.ok || !res.data.ok) {
+              throw new Error((res.data && res.data.error) || "Gagal menghapus teks berjalan.");
+            }
+            if (editingTickerId === item.id) resetTickerForm();
+            showTickerStatus("Teks berjalan berhasil dihapus.", false);
+            loadTicker();
+          })
+          .catch(function (err) {
+            showTickerStatus(err.message, true);
+          });
+      }
+
+      function renderTicker(items) {
+        currentTickerItems = items || [];
+        tickerCountPill.textContent = currentTickerItems.length + " item aktif di signage";
+        tabTickerCount.textContent = currentTickerItems.length;
+        tickerItemsEl.innerHTML = "";
+
+        var previewParts = currentTickerItems.map(function (it) { return it.text; }).filter(Boolean);
+        tickerPreviewText.textContent = previewParts.length
+          ? previewParts.join("  •  ")
+          : "Belum ada teks berjalan.";
+
+        if (!currentTickerItems.length) {
+          tickerItemsEl.innerHTML = '<p style="color:#5a6b77;font-size:14px;">Belum ada teks berjalan.</p>';
+          return;
+        }
+
+        currentTickerItems.forEach(function (item, idx) {
+          var row = document.createElement("div");
+          row.className = "ticker-item";
+
+          var body = document.createElement("div");
+          var meta = document.createElement("div");
+          meta.className = "meta-row";
+
+          var numBadge = document.createElement("span");
+          numBadge.className = "badge-num";
+          numBadge.textContent = "#" + (idx + 1);
+          meta.appendChild(numBadge);
+
+          var liveBadge = document.createElement("span");
+          liveBadge.className = "badge-live";
+          liveBadge.textContent = "Tampil di Signage";
+          meta.appendChild(liveBadge);
+
+          var desc = document.createElement("p");
+          desc.className = "item-desc";
+          desc.textContent = item.text;
+
+          body.appendChild(meta);
+          body.appendChild(desc);
+
+          if (item.updatedAt) {
+            var timeEl = document.createElement("div");
+            timeEl.className = "item-time";
+            timeEl.textContent = "Diperbarui: " + item.updatedAt;
+            body.appendChild(timeEl);
+          }
+
+          var actions = document.createElement("div");
+          actions.className = "item-actions";
+
+          var orderPair = document.createElement("div");
+          orderPair.className = "order-pair";
+
+          var upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "btn-sm";
+          upBtn.textContent = "Naik";
+          upBtn.disabled = idx === 0;
+          upBtn.addEventListener("click", function () { moveTickerItem(idx, -1); });
+
+          var downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "btn-sm";
+          downBtn.textContent = "Turun";
+          downBtn.disabled = idx === currentTickerItems.length - 1;
+          downBtn.addEventListener("click", function () { moveTickerItem(idx, 1); });
+
+          orderPair.appendChild(upBtn);
+          orderPair.appendChild(downBtn);
+
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn-sm";
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", function () { startEditTicker(item); });
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-sm danger";
+          delBtn.textContent = "Hapus";
+          delBtn.disabled = currentTickerItems.length <= 1;
+          delBtn.addEventListener("click", function () { deleteTickerItem(item); });
+
+          actions.appendChild(orderPair);
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+
+          row.appendChild(body);
+          row.appendChild(actions);
+          tickerItemsEl.appendChild(row);
+        });
+      }
+
+      function loadTicker() {
+        fetch("/api/ticker", { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            renderTicker(data.items || []);
+          })
+          .catch(function () {
+            tickerCountPill.textContent = "Gagal memuat";
+            showTickerStatus("Tidak dapat terhubung ke server. Pastikan server.py sedang berjalan.", true);
+          });
+      }
+
+      tickerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearTickerStatus();
+
+        var text = tickerTextInput.value.trim();
+        if (!text) {
+          showTickerStatus("Isi teks berjalan wajib diisi.", true);
+          return;
+        }
+
+        tickerSubmitBtn.disabled = true;
+        var url = editingTickerId ? ("/api/ticker/" + encodeURIComponent(editingTickerId)) : "/api/ticker";
+        var method = editingTickerId ? "PUT" : "POST";
+
+        fetch(url, {
+          method: method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: text })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            if (!res.ok || !res.data.ok) {
+              throw new Error((res.data && res.data.error) || "Gagal menyimpan teks berjalan.");
+            }
+            var msg = editingTickerId
+              ? "Perubahan teks berjalan berhasil disimpan dan langsung tampil di signage."
+              : "Teks berjalan baru berhasil ditambahkan dan langsung tampil di signage.";
+            resetTickerForm();
+            showTickerStatus(msg, false);
+            loadTicker();
+          })
+          .catch(function (err) {
+            showTickerStatus(err.message, true);
+          })
+          .finally(function () {
+            tickerSubmitBtn.disabled = false;
+          });
+      });
+
+      loadTicker();
     })();
   </script>
 </body>

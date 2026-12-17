@@ -566,3 +566,143 @@ def reorder_news_items(ordered_ids):
         _save_news_items(reordered)
         return reordered
 
+
+TICKER_DATA_FILE = os.path.join(BASE_DIR, "ticker_data.json")
+_TICKER_LOCK = threading.Lock()
+
+DEFAULT_TICKER_ITEMS = [
+    {
+        "id": "ticker-default-1",
+        "text": "Selamat datang di BPMA",
+    },
+    {
+        "id": "ticker-default-2",
+        "text": "Utamakan keselamatan dan kenyamanan bersama",
+    },
+    {
+        "id": "ticker-default-3",
+        "text": "Informasi resmi hadir di layar ini",
+    },
+    {
+        "id": "ticker-default-4",
+        "text": "Badan Pengelola Migas Aceh mengelola kegiatan usaha hulu minyak dan gas bumi di wilayah kewenangan Aceh.",
+    },
+    {
+        "id": "ticker-default-5",
+        "text": "Kunjungi website resmi BPMA di www.bpma.go.id untuk mendapatkan informasi dan publikasi terbaru.",
+    },
+    {
+        "id": "ticker-default-6",
+        "text": "BPMA terus mendukung pengelolaan sektor minyak dan gas bumi Aceh secara optimal dan berkelanjutan.",
+    },
+    {
+        "id": "ticker-default-7",
+        "text": "Keselamatan, kesehatan kerja, dan perlindungan lingkungan menjadi bagian penting dalam kegiatan operasional hulu migas.",
+    },
+    {
+        "id": "ticker-default-8",
+        "text": "Pengelolaan sumber daya minyak dan gas bumi di Aceh diharapkan memberikan manfaat bagi pembangunan daerah.",
+    },
+]
+
+
+def _load_ticker_items():
+    """Load running ticker items from ticker_data.json, initializing defaults if missing."""
+    if not os.path.exists(TICKER_DATA_FILE):
+        items = [{**item, "updatedAt": _now_wib_str()} for item in DEFAULT_TICKER_ITEMS]
+        _save_ticker_items(items)
+        return items
+    with open(TICKER_DATA_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if isinstance(data, dict) and isinstance(data.get("items"), list):
+        return data["items"]
+    if isinstance(data, list):
+        return data
+    return [{**item, "updatedAt": _now_wib_str()} for item in DEFAULT_TICKER_ITEMS]
+
+
+def _save_ticker_items(items):
+    """Persist running ticker items atomically to ticker_data.json."""
+    tmp_path = TICKER_DATA_FILE + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump({"items": items, "updatedAt": _now_wib_str()}, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, TICKER_DATA_FILE)
+
+
+def get_ticker_payload():
+    """Return all stored running ticker items and metadata."""
+    with _TICKER_LOCK:
+        items = _load_ticker_items()
+    return {
+        "live": True,
+        "count": len(items),
+        "items": items,
+        "updatedAt": _now_wib_str(),
+    }
+
+
+def create_ticker_item(body):
+    """Create a new running ticker item at the top of the list."""
+    text = str(body.get("text") or "").strip()
+    if not text:
+        raise ValueError("Isi teks berjalan wajib diisi.")
+
+    new_item = {
+        "id": f"ticker-{uuid.uuid4().hex[:10]}",
+        "text": text,
+        "updatedAt": _now_wib_str(),
+    }
+
+    with _TICKER_LOCK:
+        items = _load_ticker_items()
+        items.insert(0, new_item)
+        _save_ticker_items(items)
+    return new_item
+
+
+def update_ticker_item(item_id, body):
+    """Update the text of an existing running ticker item."""
+    with _TICKER_LOCK:
+        items = _load_ticker_items()
+        target = next((it for it in items if it.get("id") == item_id), None)
+        if not target:
+            return None
+
+        if "text" in body:
+            text = str(body.get("text") or "").strip()
+            if not text:
+                raise ValueError("Isi teks berjalan tidak boleh kosong.")
+            target["text"] = text
+
+        target["updatedAt"] = _now_wib_str()
+        _save_ticker_items(items)
+        return target
+
+
+def delete_ticker_item(item_id):
+    """Delete a running ticker item by ID (keeping at least one item)."""
+    with _TICKER_LOCK:
+        items = _load_ticker_items()
+        idx = next((i for i, it in enumerate(items) if it.get("id") == item_id), None)
+        if idx is None:
+            return False
+        if len(items) <= 1:
+            raise ValueError("Minimal harus ada 1 teks berjalan.")
+        items.pop(idx)
+        _save_ticker_items(items)
+    return True
+
+
+def reorder_ticker_items(ordered_ids):
+    """Reorder running ticker items according to a list of item IDs."""
+    if not isinstance(ordered_ids, list):
+        raise ValueError("Daftar urutan tidak valid.")
+    with _TICKER_LOCK:
+        items = _load_ticker_items()
+        by_id = {it.get("id"): it for it in items}
+        reordered = [by_id[iid] for iid in ordered_ids if iid in by_id]
+        seen = {it.get("id") for it in reordered}
+        reordered.extend(it for it in items if it.get("id") not in seen)
+        _save_ticker_items(reordered)
+        return reordered
+

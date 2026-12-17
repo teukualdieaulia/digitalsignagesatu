@@ -42,7 +42,6 @@ Aplikasi ini menyajikan informasi kelembagaan secara *real-time*, dinamis, dan m
 ### 2. Panel Komoditas Berjangka (*Live Market*)
 > Tampilan panel informasi saat beralih ke tab **Komoditas** untuk memantau pergerakan harga minyak mentah, gas alam, dan logam mulia[cite: 1].
 
----
 
 ## 📁 Struktur Direktori Proyek
 
