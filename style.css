@@ -29,12 +29,13 @@
 
 .element-dashboard .logo-BPMA {
   position: absolute;
-  top: 20px;
+  top: 38px;
   left: 40px;
   width: 360px;
-  height: 111px;
-  background-image: url(./img/logo-BPMA.png);
-  background-size: cover;
+  height: 120px;
+  background-image: url(./img/logo_bpma.png);
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: 50% 50%;
 }
 
