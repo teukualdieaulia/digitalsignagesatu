@@ -1,6 +1,27 @@
 {
   "items": [
     {
+      "id": "news-d508e12e05",
+      "category": "BERITA BPMA",
+      "description": "Pemerintah Aceh Raih Juara Mini Soccer Cup Energizing Aceh, Kepala BPMA Ucapkan Selamat",
+      "image": "gambar_berita/uploads/berita_1f716b7e331c.jpg",
+      "updatedAt": "2026-12-21 16:41 WIB"
+    },
+    {
+      "id": "news-ec07268975",
+      "category": "BERITA BPMA",
+      "description": "Empat Tim Lolos Semifinal Mini Soccer Cup Energizing Aceh 2026",
+      "image": "gambar_berita/uploads/berita_31853fac45ff.jpg",
+      "updatedAt": "2026-12-21 16:41 WIB"
+    },
+    {
+      "id": "news-ca60086176",
+      "category": "BERITA BPMA",
+      "description": "BPMA Gelar Mini Soccer Cup Energizing Aceh 2026, 9 Tim Lintas Instansi Berebut Juara",
+      "image": "gambar_berita/uploads/berita_0b475287f968.jpg",
+      "updatedAt": "2026-12-21 16:40 WIB"
+    },
+    {
       "id": "default-1",
       "category": "BERITA BPMA",
       "description": "BPMA–Aceh Energy Salurkan Bantuan Pangan Protein kepada 426 Anak dan Ibu Hamil di Bireuen",
@@ -48,28 +69,7 @@
       "description": "Field Visit ke PGE, Mawardi Nur Dorong Peningkatan Produksi dan Manfaat Migas bagi Masyarakat Aceh",
       "image": "gambar_berita/berita_7.jpeg",
       "updatedAt": "2026-12-16 11:38 WIB"
-    },
-    {
-      "id": "default-8",
-      "category": "BERITA BPMA",
-      "description": "Dua Bulan Kepemimpinan, BPMA Cetak Milestone Pertama Percepatan Sumur Minyak Masyarakat Dua Koperasi dan Satu BUMD",
-      "image": "gambar_berita/berita_8.jpeg",
-      "updatedAt": "2026-12-16 11:38 WIB"
-    },
-    {
-      "id": "default-9",
-      "category": "BERITA BPMA",
-      "description": "Menjaga Ketahanan Energi dan Mendorong Manfaat Migas bagi Aceh",
-      "image": "gambar_berita/berita_9.jpeg",
-      "updatedAt": "2026-12-16 11:38 WIB"
-    },
-    {
-      "id": "default-10",
-      "category": "BERITA BPMA",
-      "description": "Lifting Kedua WK B 2026 Kembali Terlaksana, 86 Ribu Barel Kondensat PGE Disalurkan",
-      "image": "gambar_berita/berita_10.jpeg",
-      "updatedAt": "2026-12-16 11:38 WIB"
     }
   ],
-  "updatedAt": "2026-12-17 09:30 WIB"
+  "updatedAt": "2026-12-21 16:41 WIB"
 }
