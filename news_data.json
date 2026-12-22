@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "id": "news-27c5871d22",
+      "category": "BERITA BPMA",
+      "description": "Perkuat Sinergi Hulu Migas dan Masyarakat, BPMA Gelar Energizing Aceh 2026",
+      "image": "gambar_berita/uploads/berita_3a05c782bd78.jpg",
+      "updatedAt": "2026-12-22 08:36 WIB"
+    },
+    {
       "id": "news-d508e12e05",
       "category": "BERITA BPMA",
       "description": "Pemerintah Aceh Raih Juara Mini Soccer Cup Energizing Aceh, Kepala BPMA Ucapkan Selamat",
@@ -62,14 +69,7 @@
       "description": "BPMA Pacu Pengembangan Potensi Gas Aceh Blok Singkil dan Meulaboh.",
       "image": "gambar_berita/berita_6.jpeg",
       "updatedAt": "2026-12-16 11:38 WIB"
-    },
-    {
-      "id": "default-7",
-      "category": "BERITA BPMA",
-      "description": "Field Visit ke PGE, Mawardi Nur Dorong Peningkatan Produksi dan Manfaat Migas bagi Masyarakat Aceh",
-      "image": "gambar_berita/berita_7.jpeg",
-      "updatedAt": "2026-12-16 11:38 WIB"
     }
   ],
-  "updatedAt": "2026-12-21 16:41 WIB"
+  "updatedAt": "2026-12-22 08:36 WIB"
 }
