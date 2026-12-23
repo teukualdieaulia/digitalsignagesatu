@@ -6,6 +6,13 @@
 <meta name="description" content="Dashboard informasi dan kegiatan Badan Pengelola Migas Aceh">
 <link rel="stylesheet" href="global.css">
 <link rel="stylesheet" href="style.css">
+<script>
+try {
+  if (localStorage.getItem("bpma_theme_mode") === "dark") {
+    document.documentElement.classList.add("dark-mode");
+  }
+} catch (e) {}
+</script>
 <title>Dashboard Informasi &amp; Kegiatan BPMA</title>
 </head>
 <body>
@@ -16,6 +23,10 @@
 <div class="pemisah-identitas" aria-hidden="true"></div>
 <h1 class="judul-dashboard">DASHBOARD INFORMASI &amp; KEGIATAN BPMA</h1>
 <div class="tanggal-waktu-dan" id="lokasi-tanggal">Banda Aceh</div>
+<button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti ke mode gelap">
+  <img class="theme-toggle-img theme-toggle-img-light" src="img/theme/toggle-light.png" alt="">
+  <img class="theme-toggle-img theme-toggle-img-dark" src="img/theme/toggle-dark.png" alt="">
+</button>
 </header>
 <main>
 <section class="kegiatan-dan-agenda" aria-labelledby="judul-kegiatan">
@@ -201,7 +212,7 @@
 <div class="prayer-row" data-prayer-row="SUBUH">
 <div class="prayer-left">
 <div class="prayer-icon-box" aria-hidden="true">
-<div class="ikon-subuh"><img class="vector" src="img/vector-14.svg" alt=""><img class="img" src="img/vector-11.svg" alt=""></div>
+<div class="ikon-subuh"><img class="vector" src="img/icons/vector-14.svg" alt=""><img class="img" src="img/icons/vector-11.svg" alt=""></div>
 </div>
 <div class="nama-waktu" data-prayer-label="SUBUH">SUBUH</div>
 </div>
@@ -213,7 +224,7 @@
 <div class="prayer-row" data-prayer-row="SYURUK">
 <div class="prayer-left">
 <div class="prayer-icon-box" aria-hidden="true">
-<div class="ikon-syuruk"><div class="group"><img class="vector-2" src="img/vector-4.svg" alt=""><img class="vector-3" src="img/vector-3.svg" alt=""></div></div>
+<div class="ikon-syuruk"><div class="group"><img class="vector-2" src="img/icons/vector-4.svg" alt=""><img class="vector-3" src="img/icons/vector-3.svg" alt=""></div></div>
 </div>
 <div class="nama-waktu" data-prayer-label="SYURUK">SYURUK</div>
 </div>
@@ -225,7 +236,7 @@
 <div class="prayer-row" data-prayer-row="DZUHUR">
 <div class="prayer-left">
 <div class="prayer-icon-box" aria-hidden="true">
-<div class="ikon-dzuhur"><div class="group"><img class="vector-2" src="img/vector-6.svg" alt=""><img class="vector-3" src="img/vector.svg" alt=""></div></div>
+<div class="ikon-dzuhur"><div class="group"><img class="vector-2" src="img/icons/vector-6.svg" alt=""><img class="vector-3" src="img/icons/vector.svg" alt=""></div></div>
 </div>
 <div class="nama-waktu" data-prayer-label="DZUHUR">DZUHUR</div>
 </div>
@@ -237,7 +248,7 @@
 <div class="prayer-row" data-prayer-row="ASHAR">
 <div class="prayer-left">
 <div class="prayer-icon-box" aria-hidden="true">
-<div class="ikon-ashar"><div class="group"><img class="vector-2" src="img/vector-5.svg" alt=""><img class="vector-3" src="img/vector-12.svg" alt=""></div></div>
+<div class="ikon-ashar"><div class="group"><img class="vector-2" src="img/icons/vector-5.svg" alt=""><img class="vector-3" src="img/icons/vector-12.svg" alt=""></div></div>
 </div>
 <div class="nama-waktu" data-prayer-label="ASHAR">ASHAR</div>
 </div>
@@ -249,7 +260,7 @@
 <div class="prayer-row" data-prayer-row="MAGHRIB">
 <div class="prayer-left">
 <div class="prayer-icon-box" aria-hidden="true">
-<div class="ikon-maghrib"><div class="group"><img class="vector-2" src="img/vector-10.svg" alt=""><img class="vector-3" src="img/vector-7.svg" alt=""></div></div>
+<div class="ikon-maghrib"><div class="group"><img class="vector-2" src="img/icons/vector-10.svg" alt=""><img class="vector-3" src="img/icons/vector-7.svg" alt=""></div></div>
 </div>
 <div class="nama-waktu" data-prayer-label="MAGHRIB">MAGHRIB</div>
 </div>
@@ -261,7 +272,7 @@
 <div class="prayer-row" data-prayer-row="ISYA">
 <div class="prayer-left">
 <div class="prayer-icon-box" aria-hidden="true">
-<div class="ikon-isya"><img class="vector" src="img/vector-9.svg" alt=""><img class="img" src="img/vector-13.svg" alt=""></div>
+<div class="ikon-isya"><img class="vector" src="img/icons/vector-9.svg" alt=""><img class="img" src="img/icons/vector-13.svg" alt=""></div>
 </div>
 <div class="nama-waktu" data-prayer-label="ISYA">ISYA</div>
 </div>
@@ -293,7 +304,7 @@
 <div class="prayer-row" data-prayer-row="SUBUH">
 <div class="prayer-left">
 <div class="prayer-icon-box">
-<div class="ikon-subuh"><img class="vector" src="img/vector-14.svg" alt=""><img class="img" src="img/vector-11.svg" alt=""></div>
+<div class="ikon-subuh"><img class="vector" src="img/icons/vector-14.svg" alt=""><img class="img" src="img/icons/vector-11.svg" alt=""></div>
 </div>
 <div class="nama-waktu" data-prayer-label="SUBUH">SUBUH</div>
 </div>
@@ -305,7 +316,7 @@
 <div class="prayer-row" data-prayer-row="SYURUK">
 <div class="prayer-left">
 <div class="prayer-icon-box">
-<div class="ikon-syuruk"><div class="group"><img class="vector-2" src="img/vector-4.svg" alt=""><img class="vector-3" src="img/vector-3.svg" alt=""></div></div>
+<div class="ikon-syuruk"><div class="group"><img class="vector-2" src="img/icons/vector-4.svg" alt=""><img class="vector-3" src="img/icons/vector-3.svg" alt=""></div></div>
 </div>
 <div class="nama-waktu" data-prayer-label="SYURUK">SYURUK</div>
 </div>
@@ -317,7 +328,7 @@
 <div class="prayer-row" data-prayer-row="DZUHUR">
 <div class="prayer-left">
 <div class="prayer-icon-box">
-<div class="ikon-dzuhur"><div class="group"><img class="vector-2" src="img/vector-6.svg" alt=""><img class="vector-3" src="img/vector.svg" alt=""></div></div>
+<div class="ikon-dzuhur"><div class="group"><img class="vector-2" src="img/icons/vector-6.svg" alt=""><img class="vector-3" src="img/icons/vector.svg" alt=""></div></div>
 </div>
 <div class="nama-waktu" data-prayer-label="DZUHUR">DZUHUR</div>
 </div>
@@ -329,7 +340,7 @@
 <div class="prayer-row" data-prayer-row="ASHAR">
 <div class="prayer-left">
 <div class="prayer-icon-box">
-<div class="ikon-ashar"><div class="group"><img class="vector-2" src="img/vector-5.svg" alt=""><img class="vector-3" src="img/vector-12.svg" alt=""></div></div>
+<div class="ikon-ashar"><div class="group"><img class="vector-2" src="img/icons/vector-5.svg" alt=""><img class="vector-3" src="img/icons/vector-12.svg" alt=""></div></div>
 </div>
 <div class="nama-waktu" data-prayer-label="ASHAR">ASHAR</div>
 </div>
@@ -341,7 +352,7 @@
 <div class="prayer-row" data-prayer-row="MAGHRIB">
 <div class="prayer-left">
 <div class="prayer-icon-box">
-<div class="ikon-maghrib"><div class="group"><img class="vector-2" src="img/vector-10.svg" alt=""><img class="vector-3" src="img/vector-7.svg" alt=""></div></div>
+<div class="ikon-maghrib"><div class="group"><img class="vector-2" src="img/icons/vector-10.svg" alt=""><img class="vector-3" src="img/icons/vector-7.svg" alt=""></div></div>
 </div>
 <div class="nama-waktu" data-prayer-label="MAGHRIB">MAGHRIB</div>
 </div>
@@ -353,7 +364,7 @@
 <div class="prayer-row" data-prayer-row="ISYA">
 <div class="prayer-left">
 <div class="prayer-icon-box">
-<div class="ikon-isya"><img class="vector" src="img/vector-9.svg" alt=""><img class="img" src="img/vector-13.svg" alt=""></div>
+<div class="ikon-isya"><img class="vector" src="img/icons/vector-9.svg" alt=""><img class="img" src="img/icons/vector-13.svg" alt=""></div>
 </div>
 <div class="nama-waktu" data-prayer-label="ISYA">ISYA</div>
 </div>
@@ -370,10 +381,10 @@
 <div class="weather-icon-box" id="weather-icon-box" aria-hidden="true">
 <div class="cerah-berawan">
 <div class="group-2">
-<img class="vector-4" src="img/vector-8.svg" alt="">
-<img class="vector-5" src="img/image.svg" alt="">
+<img class="vector-4" src="img/icons/vector-8.svg" alt="">
+<img class="vector-5" src="img/icons/image.svg" alt="">
 </div>
-<img class="vector-6" src="img/vector-2.svg" alt="">
+<img class="vector-6" src="img/icons/vector-2.svg" alt="">
 </div>
 </div>
 <div class="weather-info">
@@ -400,6 +411,22 @@
 </div>
 <script>
 (function () {
+  var themeBtn = document.getElementById("theme-toggle-btn");
+  function syncThemeButton(isDark) {
+    if (!themeBtn) return;
+    themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    themeBtn.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+    themeBtn.title = isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap";
+  }
+  syncThemeButton(document.documentElement.classList.contains("dark-mode"));
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var isDark = document.documentElement.classList.toggle("dark-mode");
+      try { localStorage.setItem("bpma_theme_mode", isDark ? "dark" : "light"); } catch (e) {}
+      syncThemeButton(isDark);
+    });
+  }
+
   var stage = document.querySelector(".viewport-stage");
   var dashboard = document.querySelector(".element-dashboard");
 

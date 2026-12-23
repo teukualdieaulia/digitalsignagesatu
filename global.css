@@ -14,6 +14,12 @@ body {
   min-height: 100%;
   overflow: hidden;
   background-color: #e5edf1;
+  transition: background-color 280ms ease;
+}
+
+html.dark-mode,
+html.dark-mode body {
+  background-color: #0b141c;
 }
 
 /* a blue color as a generic focus style */

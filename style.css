@@ -33,7 +33,7 @@
   left: 40px;
   width: 360px;
   height: 120px;
-  background-image: url(./img/logo_bpma.png);
+  background-image: url(./img/logo/logo_bpma.png);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: 50% 50%;
@@ -65,7 +65,7 @@
   position: absolute;
   top: 40px;
   left: 472px;
-  right: 44px;
+  right: 144px;
   font-family: "Inter-Bold", "Inter", Helvetica, sans-serif;
   font-weight: 700;
   color: #19384f;
@@ -78,13 +78,76 @@
   position: absolute;
   top: 108px;
   left: 474px;
-  right: 44px;
+  right: 144px;
   font-family: "Inter-Regular", "Inter", Helvetica, sans-serif;
   font-weight: 400;
   color: #465761;
   font-size: 29px;
   letter-spacing: 0;
   line-height: 38px;
+}
+
+.element-dashboard .theme-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 44px;
+  transform: translateY(-50%);
+  width: 76px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease, filter 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.element-dashboard .theme-toggle-btn:hover {
+  transform: translateY(-50%) scale(1.06);
+  filter: drop-shadow(0 2px 6px rgba(15, 35, 50, 0.16));
+}
+
+.element-dashboard .theme-toggle-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.element-dashboard .theme-toggle-btn:focus-visible {
+  outline: 2px solid #28b14f !important;
+  outline-offset: 3px;
+}
+
+.element-dashboard .theme-toggle-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.element-dashboard .theme-toggle-img-light {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.element-dashboard .theme-toggle-img-dark {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+html.dark-mode .element-dashboard .theme-toggle-img-light {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+html.dark-mode .element-dashboard .theme-toggle-img-dark {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .element-dashboard .jam-header-pill {
@@ -1069,4 +1132,270 @@ time {
 
 [aria-hidden="true"] {
   pointer-events: none;
+}
+
+/* ===========================
+   DARK MODE THEME
+   =========================== */
+.viewport-stage,
+.element-dashboard,
+.element-dashboard .identitas-BPMA-dan,
+.element-dashboard .kegiatan-dan-agenda,
+.element-dashboard .div,
+.element-dashboard .jadwal-salat-dan,
+.element-dashboard .jendela-info-kanan,
+.element-dashboard .jadwal-salat-kota,
+.element-dashboard .komoditas-berjangka,
+.element-dashboard .cuaca-banda-aceh,
+.element-dashboard .teks-berjalan-bawah {
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+html.dark-mode .viewport-stage,
+html.dark-mode .element-dashboard {
+  background-color: #0b141c;
+}
+
+html.dark-mode .element-dashboard .identitas-BPMA-dan {
+  background-color: #101d28;
+  border-bottom-color: #1f3344;
+  box-shadow: 0px 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+html.dark-mode .element-dashboard .logo-BPMA {
+  background-image: url(./img/logo/logo-bpma-white.png);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+html.dark-mode .element-dashboard .pemisah-identitas {
+  background-color: #253b4d;
+}
+
+html.dark-mode .element-dashboard .judul-dashboard,
+html.dark-mode .element-dashboard .kepanjangan-BPMA {
+  color: #edf4f8;
+}
+
+html.dark-mode .element-dashboard .tanggal-waktu-dan {
+  color: #9cb4c5;
+}
+
+html.dark-mode .element-dashboard .jam-header-pill {
+  background-color: #162634;
+  border-color: #263c4f;
+  color: #edf4f8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+html.dark-mode .element-dashboard .kegiatan-dan-agenda,
+html.dark-mode .element-dashboard .jadwal-salat-dan {
+  background-color: #111f2b;
+  border-color: #213647;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+html.dark-mode .element-dashboard .judul-kegiatan,
+html.dark-mode .element-dashboard .judul-informasi {
+  color: #e9f2f7;
+}
+
+html.dark-mode .element-dashboard .news-dot {
+  background-color: #2b4254;
+}
+
+html.dark-mode .element-dashboard .news-dot.active {
+  background-color: #34c75e;
+}
+
+html.dark-mode .element-dashboard .div {
+  background-color: #162634;
+  border-color: #24394b;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+}
+
+html.dark-mode .element-dashboard .div > [class^="foto-berita"] {
+  background-color: #1d3142;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+html.dark-mode .element-dashboard .kategori-berita {
+  background-color: rgba(40, 177, 79, 0.16);
+  border-color: rgba(40, 177, 79, 0.35);
+  color: #5ce082;
+}
+
+html.dark-mode .element-dashboard .judul-berita {
+  color: #e8f1f6;
+}
+
+html.dark-mode .element-dashboard .kartu-footer {
+  border-top-color: #223647;
+}
+
+html.dark-mode .element-dashboard .progress-berita {
+  background-color: #23384a;
+}
+
+html.dark-mode .element-dashboard .nomor-berita {
+  background-color: #1d3040;
+  color: #a9c0d0;
+}
+
+html.dark-mode .element-dashboard .info-tabs {
+  background-color: #1a2d3d;
+}
+
+html.dark-mode .element-dashboard .info-tab {
+  color: #9bb3c4;
+}
+
+html.dark-mode .element-dashboard .info-tab.active {
+  background-color: #28b14f;
+  color: #ffffff;
+}
+
+html.dark-mode .element-dashboard .jendela-info-kanan {
+  background-color: #162634;
+  border-color: #24394b;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+}
+
+html.dark-mode .element-dashboard .jadwal-salat-kota,
+html.dark-mode .element-dashboard .komoditas-berjangka {
+  background-color: #162634;
+}
+
+html.dark-mode .element-dashboard .jadwal-header,
+html.dark-mode .element-dashboard .komoditas-header {
+  border-bottom-color: #24394b;
+}
+
+html.dark-mode .element-dashboard .lokasi-jadwal,
+html.dark-mode .element-dashboard .komoditas-judul {
+  color: #edf4f8;
+}
+
+html.dark-mode .element-dashboard .tanggal-hijriah {
+  color: #95aec0;
+}
+
+html.dark-mode .element-dashboard .prayer-row {
+  background-color: #1b2e3f;
+  border-color: #253b4e;
+}
+
+html.dark-mode .element-dashboard .prayer-row.prayer-active {
+  background: linear-gradient(90deg, rgba(40, 177, 79, 0.24) 0%, rgba(27, 46, 63, 0.95) 100%);
+  border-color: rgba(56, 199, 98, 0.55);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+}
+
+html.dark-mode .element-dashboard .prayer-icon-box {
+  background-color: #243a4d;
+}
+
+html.dark-mode .element-dashboard .prayer-row.prayer-active .prayer-icon-box {
+  background-color: rgba(40, 177, 79, 0.28);
+}
+
+html.dark-mode .element-dashboard .prayer-icon-box img {
+  filter: brightness(1.6) saturate(0.95);
+}
+
+html.dark-mode .element-dashboard .nama-waktu,
+html.dark-mode .element-dashboard .jam-waktu {
+  color: #e4eef5;
+}
+
+html.dark-mode .element-dashboard .prayer-active {
+  color: #63e688 !important;
+}
+
+html.dark-mode .element-dashboard .komoditas-subjudul {
+  background-color: #1d3142;
+  color: #a9c0d0;
+}
+
+html.dark-mode .element-dashboard .komoditas-table-head {
+  background-color: #1d3142;
+  color: #95aec0;
+}
+
+html.dark-mode .element-dashboard .komoditas-row {
+  border-bottom-color: #223647;
+}
+
+html.dark-mode .element-dashboard .komoditas-ikon {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+html.dark-mode .element-dashboard .komoditas-nama {
+  color: #e9f2f7;
+}
+
+html.dark-mode .element-dashboard .komoditas-bulan {
+  color: #95aec0;
+}
+
+html.dark-mode .element-dashboard .komoditas-harga {
+  background-color: #1d3142;
+  color: #e9f2f7;
+}
+
+html.dark-mode .element-dashboard .komoditas-harga.up {
+  color: #5ce082;
+  background-color: rgba(40, 177, 79, 0.18);
+  border-color: rgba(56, 199, 98, 0.42);
+}
+
+html.dark-mode .element-dashboard .komoditas-harga.down {
+  color: #ff8a80;
+  background-color: rgba(239, 83, 80, 0.18);
+  border-color: rgba(239, 83, 80, 0.42);
+}
+
+html.dark-mode .element-dashboard .cuaca-banda-aceh {
+  background: linear-gradient(135deg, #162634 0%, #1b3143 100%);
+  border-color: #24394b;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+}
+
+html.dark-mode .element-dashboard .weather-icon-box {
+  background-color: #21374a;
+}
+
+html.dark-mode .element-dashboard .weather-icon-box.weather-clear-day {
+  background-color: #3a321a;
+}
+
+html.dark-mode .element-dashboard .weather-icon-box.weather-partly-cloudy-day,
+html.dark-mode .element-dashboard .weather-icon-box.weather-cloudy,
+html.dark-mode .element-dashboard .weather-icon-box.weather-fog {
+  background-color: #21374a;
+}
+
+html.dark-mode .element-dashboard .weather-icon-box.weather-drizzle,
+html.dark-mode .element-dashboard .weather-icon-box.weather-rain-light,
+html.dark-mode .element-dashboard .weather-icon-box.weather-rain,
+html.dark-mode .element-dashboard .weather-icon-box.weather-rain-heavy {
+  background-color: #1c3852;
+}
+
+html.dark-mode .element-dashboard .lokasi-cuaca {
+  color: #9bb3c4;
+}
+
+html.dark-mode .element-dashboard .kondisi-cuaca {
+  color: #edf4f8;
+}
+
+html.dark-mode .element-dashboard .weather-badge {
+  background-color: #1f3344;
+  border-color: #2c465c;
+  color: #b7cede;
+}
+
+html.dark-mode .element-dashboard .teks-berjalan-bawah {
+  background-color: #091722;
 }
